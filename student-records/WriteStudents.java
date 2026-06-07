@@ -1,42 +1,42 @@
-import java.io.*;
+import java.io.PrintWriter;
+import java.io.FileNotFoundException;
 import java.util.Scanner;
 
 public class WriteStudents {
 
-	public static void main(String[] args) {
-		
-		Scanner inp = new Scanner(System.in);
-		
-		System.out.print("Enter file name: ");
-		String fileName1 = inp.nextLine();
-		
-		System.out.print("Enter num of students: ");
-		int num = inp.nextInt();
-		inp.nextLine();
-		
-		try (PrintWriter outp = new PrintWriter(fileName1))
-		{
-			for (int i = 1; i <= num; i++) {
-				System.out.println("\nPerson " + i +":");
-				System.out.print("Enter name: ");
-				String Name = inp.nextLine();
-				
-				System.out.print("Enter ID: ");
-				int ID = inp.nextInt();
-				
-				System.out.print("Enter GPA: ");
-				double GPA = inp.nextDouble();
-				inp.nextLine();
-				
-				outp.print("\nEnter name: " + Name + "\nEnter ID: " + ID + 
-						"\nEnter GPA: " + GPA + "\n-------\n");
-			}
-			System.out.println("Data entered successfully.");
-			
-			} catch (IOException e) {
-				System.out.println("Error in file creation.");
-				
-				inp.close();
-			}
-	}
+    public static void main(String[] args) {
+
+        Scanner input = new Scanner(System.in);
+
+        System.out.print("Enter file name: ");
+        String fileName = input.nextLine();
+
+        System.out.print("Enter number of students: ");
+        int n = input.nextInt();
+        input.nextLine();
+
+        try (PrintWriter output = new PrintWriter(fileName)) {
+            for (int i = 0; i < n; i++) {
+                System.out.print("Enter name: ");
+                String name = input.nextLine();
+
+                System.out.print("Enter ID: ");
+                int id = input.nextInt();
+
+                System.out.print("Enter GPA: ");
+                double gpa = input.nextDouble();
+
+                input.nextLine();
+
+                output.println("Name: " + name + " ID: " + id + " GPA: " + gpa);
+            }
+
+            System.out.println("Data written successfully.");
+
+        } catch (FileNotFoundException e) {
+            System.out.println("Error creating the file.");
+        }
+
+        input.close();
+    }
 }
