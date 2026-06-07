@@ -1,73 +1,30 @@
-import java.io.*;
+import java.io.File;
+import java.io.FileNotFoundException;
 import java.util.Scanner;
 
 public class ReadStudents {
 
-	public static void main(String[] args) {
-		
-	    Scanner inp = new Scanner(System.in);
+    public static void main(String[] args) {
+
+        Scanner input = new Scanner(System.in);
 
         System.out.print("Enter file name to read: ");
-        String fileName = inp.nextLine();
+        String fileName = input.nextLine();
 
         try (
-            Scanner fileInp = new Scanner(new File(fileName))
+                Scanner fileInput = new Scanner(new File(fileName))
         ) {
             System.out.println("\nFile Content:\n");
 
-            while (fileInp.hasNextLine()) {
-                String line = fileInp.nextLine();
+            while (fileInput.hasNextLine()) {
+                String line = fileInput.nextLine();
                 System.out.println(line);
             }
 
-        } catch (IOException e) {
+        } catch (FileNotFoundException e) {
             System.out.println("File not found.");
         }
 
-        inp.close();
+        input.close();
     }
 }
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-
-	
-/*
- 
-        Scanner inp = new Scanner(System.in);
-
-        System.out.print("Enter file name to read: ");
-        String fileName = inp.nextLine();
-
-        try (
-            Scanner fileInp = new Scanner(new File(fileName1))
-        ) {
-            System.out.println("\nFile Content:\n");
-
-            while (fileInp.hasNextLine()) {
-                String line = fileInp.nextLine();
-                System.out.println(line);
-            }
-
-        } catch (IOException e) {
-            System.out.println("File not found.");
-        }
-
-        inp.close();
-    }
-}
-
-*/
